@@ -29,6 +29,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- Wistia Scripts -->
     <script src="https://fast.wistia.com/assets/external/E-v1.js" async=""></script>
+    <!-- Hotmart Sales Funnel Widget -->
+    <script src="https://checkout.hotmart.com/lib/hotmart-checkout-elements.js"></script>
     <style>
         wistia-player[media-id='q4u7qvg6vh']:not(:defined) { 
             background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/q4u7qvg6vh/swatch'); 
@@ -1200,6 +1202,18 @@
             gap: 8px;
         }
         
+        /* Hotmart Widget wrapper */
+        .hotmart-widget-wrapper {
+            width: 100%;
+            margin: 0 auto 10px auto;
+        }
+
+        .hotmart-widget-wrapper iframe,
+        .hotmart-widget-wrapper > * {
+            width: 100% !important;
+            border-radius: 12px;
+        }
+
         /* Popup Mobile */
         @media (max-width: 500px) {
             .popup-content {
@@ -1289,7 +1303,7 @@
         
         <!-- BOTÕES ABAIXO DO VSL -->
         <div class="vsl-cta-section">
-            <a href="https://pay.hotmart.com/K105157461H?off=zs2iqm48" class="cta-yes-main" target="_blank">
+            <a href="#hotmart-sales-funnel" class="cta-yes-main" onclick="document.getElementById('hotmart-sales-funnel').scrollIntoView({behavior:'smooth'}); return false;">
                 ✅ SÍ, AGREGAR LA BRÚJULA A MI PEDIDO — $27
             </a>
             <a href="#" class="cta-no-main" onclick="openDownsellPopup(); return false;">
@@ -1386,18 +1400,16 @@
                     <p class="price-note">Pago único · Acceso inmediato · 82% de descuento</p>
                 </div>
                 
-                <!-- CTA -->
+                <!-- CTA — Hotmart 1-click widget -->
                 <div class="cta-section">
-                    <a href="https://pay.hotmart.com/K105157461H?off=zs2iqm48" class="cta-yes" target="_blank">
-                        <span class="icon">✅</span> SÍ, AGREGAR A MI PEDIDO
-                    </a>
-                    
+                    <div id="hotmart-sales-funnel" class="hotmart-widget-wrapper"></div>
+
                     <div class="cta-subtext">
                         <span>🔒 Pago seguro</span>
                         <span>⚡ Acceso inmediato</span>
                         <span>✅ Garantía 7 días</span>
                     </div>
-                    
+
                     <a href="https://pay.hotmart.com/K105157461H?off=vaq5f72g" class="cta-no" target="_blank">
                         No gracias, solo quiero mi Mapa Astral básico →
                     </a>
@@ -1445,11 +1457,11 @@
                 Esta es una <strong>oferta única</strong> que no volverás a ver.<br>
                 ¿Vas a navegar 2026-2027 a ciegas... o con tu Brújula?
             </p>
-            
-            <a href="https://pay.hotmart.com/K105157461H?off=zs2iqm48" class="cta-yes" style="max-width: 500px; margin: 0 auto;" target="_blank">
+
+            <a href="#hotmart-sales-funnel" class="cta-yes" style="max-width: 500px; margin: 0 auto;" onclick="document.getElementById('hotmart-sales-funnel').scrollIntoView({behavior:'smooth'}); return false;">
                 ✅ SÍ, QUIERO MI BRÚJULA
             </a>
-            
+
             <a href="#" class="cta-no" style="margin-top: 20px;" onclick="openDownsellPopup(); return false;">
                 No gracias, prefiero navegar sin guía →
             </a>
@@ -1637,5 +1649,9 @@
         });
     </script>
 
+    <!-- Hotmart Sales Funnel Widget init -->
+    <script>
+        checkoutElements.init('salesFunnel').mount('#hotmart-sales-funnel');
+    </script>
 
 </body></html>
