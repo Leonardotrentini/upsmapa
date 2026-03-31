@@ -29,8 +29,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <!-- Wistia Scripts -->
     <script src="https://fast.wistia.com/assets/external/E-v1.js" async=""></script>
-    <!-- Hotmart Sales Funnel Widget -->
+    <!-- Hotmart Sales Funnel Widget (upsell 1-click) -->
     <script src="https://checkout.hotmart.com/lib/hotmart-checkout-elements.js"></script>
+    <!-- Hotmart Checkout Widget (downsell overlay) -->
+    <script src="https://static.hotmart.com/checkout/widget.min.js" defer></script>
+    <link rel="stylesheet" href="https://static.hotmart.com/css/hotmart-fb.min.css">
     <style>
         wistia-player[media-id='q4u7qvg6vh']:not(:defined) { 
             background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/q4u7qvg6vh/swatch'); 
@@ -1202,6 +1205,25 @@
             gap: 8px;
         }
         
+        /* Override Hotmart checkout widget styles — preserva o visual da página */
+        a.hotmart-fb.hotmart__button-checkout.popup-cta-yes,
+        a.hotmart-fb.hotmart__button-checkout.cta-no {
+            display: block !important;
+            box-sizing: border-box !important;
+            background: none !important;
+            border-radius: inherit !important;
+            font-family: var(--font-body) !important;
+            font-weight: inherit !important;
+            letter-spacing: inherit !important;
+            text-transform: none !important;
+            padding: inherit !important;
+            margin: inherit !important;
+            width: auto !important;
+            height: auto !important;
+            line-height: inherit !important;
+            box-shadow: none !important;
+        }
+
         /* Hotmart Widget wrapper */
         .hotmart-widget-wrapper {
             width: 100%;
@@ -1410,7 +1432,7 @@
                         <span>✅ Garantía 7 días</span>
                     </div>
 
-                    <a href="https://pay.hotmart.com/K105157461H?off=vaq5f72g" class="cta-no" target="_blank">
+                    <a onclick="return false;" href="https://pay.hotmart.com/K105157461H?checkoutMode=2&off=vaq5f72g" class="cta-no hotmart-fb hotmart__button-checkout">
                         No gracias, solo quiero mi Mapa Astral básico →
                     </a>
                 </div>
@@ -1504,7 +1526,7 @@
                 <span class="timer-countdown" id="popupTimer">0:30</span>
             </div>
             
-            <a href="https://pay.hotmart.com/K105157461H?off=vaq5f72g" class="popup-cta-yes" target="_blank">
+            <a onclick="return false;" href="https://pay.hotmart.com/K105157461H?checkoutMode=2&off=vaq5f72g" class="popup-cta-yes hotmart-fb hotmart__button-checkout">
                 ✅ SÍ, QUIERO LA BRÚJULA POR $14
             </a>
             
