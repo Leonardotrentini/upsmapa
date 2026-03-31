@@ -1,0 +1,7 @@
+﻿# Arquivos originais (substituídos pelo index.html otimizado)
+*.html.bak
+optimize.py
+# Pasta de arquivos locais do navegador (assets substituídos por CDN)
+*_files/
+# Arquivo HTML original com nome complexo
+¡Espera! Tu Mapa Está Incompleto _ Brújula Cósmica 2026-2027.html
